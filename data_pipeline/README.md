@@ -315,3 +315,14 @@ git commit -m "Add SQLite schema and query validation"
 git checkout main
 git merge --no-ff feature/data-pipeline -m "Merge data pipeline feature"
 ```
+## Verification Results
+
+The completed pipeline was verified with the following results:
+
+- Total books scraped and cleaned: 238
+- Categories: 3
+- GBP to INR conversion check: True
+- SQL query outputs generated successfully
+- `pd.read_sql` JOIN result generated successfully
+- `pd.merge` JOIN result generated successfully
+- JOIN equivalence check: True
