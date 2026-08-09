@@ -1,0 +1,47 @@
+pd.read_sql JOIN result
+category_name                                                         title  rating  price_gbp  in_stock
+      Default A Piece of Sky, a Grain of Rice: A Memoir in Four Meditations       5      56.76         1
+      Default                                   A Visit from the Goon Squad       5      14.08         1
+      Default                                                      Adultery       5      20.88         1
+      Default                                                        Amatus       5      50.54         1
+      Default                    Beautiful Creatures (Caster Chronicles #1)       5      21.55         1
+      Default                     Blue Lily, Lily Blue (The Raven Cycle #3)       5      34.13         1
+      Default                                   Breaking Dawn (Twilight #4)       5      35.28         1
+      Default                                                   Dark Places       5      23.90         1
+      Default                 Dead Wake: The Last Crossing of the Lusitania       5      39.24         1
+      Default                       Done Rubbed Out (Reightman & Bailey #1)       5      37.72         1
+      Default                                                Eleanor & Park       5      56.51         1
+      Default                                                     Gone Girl       5      37.60         1
+      Default                                          Greek Mythic History       5      10.23         1
+      Default        How to Speak Golf: An Illustrated Guide to Links Lingo       5      58.32         1
+      Default                                      If I Stay (If I Stay #1)       5      38.13         1
+      Default                                                     Jane Eyre       5      38.43         1
+      Default                         Lady Midnight (The Dark Artifices #1)       5      16.28         1
+      Default                                      Outlander (Outlander #1)       5      19.67         1
+      Default                         Shiver (The Wolves of Mercy Falls #1)       5      16.23         1
+      Default                                                    Steve Jobs       5      39.50         1
+
+pd.merge in-memory equivalent
+category_name                                                         title  rating  price_gbp  in_stock
+      Default A Piece of Sky, a Grain of Rice: A Memoir in Four Meditations       5      56.76         1
+      Default                                   A Visit from the Goon Squad       5      14.08         1
+      Default                                                      Adultery       5      20.88         1
+      Default                                                        Amatus       5      50.54         1
+      Default                    Beautiful Creatures (Caster Chronicles #1)       5      21.55         1
+      Default                     Blue Lily, Lily Blue (The Raven Cycle #3)       5      34.13         1
+      Default                                   Breaking Dawn (Twilight #4)       5      35.28         1
+      Default                                                   Dark Places       5      23.90         1
+      Default                 Dead Wake: The Last Crossing of the Lusitania       5      39.24         1
+      Default                       Done Rubbed Out (Reightman & Bailey #1)       5      37.72         1
+      Default                                                Eleanor & Park       5      56.51         1
+      Default                                                     Gone Girl       5      37.60         1
+      Default                                          Greek Mythic History       5      10.23         1
+      Default        How to Speak Golf: An Illustrated Guide to Links Lingo       5      58.32         1
+      Default                                      If I Stay (If I Stay #1)       5      38.13         1
+      Default                                                     Jane Eyre       5      38.43         1
+      Default                         Lady Midnight (The Dark Artifices #1)       5      16.28         1
+      Default                                      Outlander (Outlander #1)       5      19.67         1
+      Default                         Shiver (The Wolves of Mercy Falls #1)       5      16.23         1
+      Default                                                    Steve Jobs       5      39.50         1
+
+Equivalent outputs: True

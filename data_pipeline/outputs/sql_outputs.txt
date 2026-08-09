@@ -1,0 +1,184 @@
+
+================================================================================
+01_select_where
+================================================================================
+SELECT title, price_gbp, rating, in_stock
+        FROM books
+        WHERE in_stock = 1 AND rating >= 4
+        ORDER BY rating DESC, price_gbp DESC
+        LIMIT 10;
+
+                                                                   title  price_gbp  rating  in_stock
+                  How to Speak Golf: An Illustrated Guide to Links Lingo      58.32       5         1
+                                                       The Sound Of Love      57.84       5         1
+           A Piece of Sky, a Grain of Rice: A Memoir in Four Meditations      56.76       5         1
+                                                          Eleanor & Park      56.51       5         1
+                                          Future Shock (Future Shock #1)      55.65       5         1
+                                         Lady Renegades (Rebel Belle #3)      53.04       5         1
+The Bachelor Girl's Guide to Murder (Herringford and Watts Mysteries #1)      52.30       5         1
+                                                                  Amatus      50.54       5         1
+              Library of Souls (Miss Peregrineâs Peculiar Children #3)      48.56       5         1
+                                  A Time of Torment (Charlie Parker #14)      48.35       5         1
+
+================================================================================
+02_order_by_limit
+================================================================================
+SELECT title, price_gbp, price_inr
+        FROM books
+        ORDER BY price_inr DESC
+        LIMIT 10;
+
+                                                                                                                 title  price_gbp  price_inr
+                                                                                         Boar Island (Anna Pigeon #19)      59.48    6275.14
+                                                                                               Unlimited Intuition Now      58.87    6210.78
+                                                                                   Alight (The Generations Trilogy #2)      58.59    6181.25
+                                                                How to Speak Golf: An Illustrated Guide to Links Lingo      58.32    6152.76
+Aristotle and Dante Discover the Secrets of the Universe (Aristotle and Dante Discover the Secrets of the Universe #1)      58.14    6133.77
+                                                                                                The Lover's Dictionary      58.09    6128.50
+                                                                                                     The Sound Of Love      57.84    6102.12
+                                                The No. 1 Ladies' Detective Agency (No. 1 Ladies' Detective Agency #1)      57.70    6087.35
+                                                                                                   The Wright Brothers      56.80    5992.40
+                                                         A Piece of Sky, a Grain of Rice: A Memoir in Four Meditations      56.76    5988.18
+
+================================================================================
+03_distinct
+================================================================================
+SELECT DISTINCT rating
+        FROM books
+        ORDER BY rating;
+
+ rating
+      1
+      2
+      3
+      4
+      5
+
+================================================================================
+04_between
+================================================================================
+SELECT title, price_gbp, rating
+        FROM books
+        WHERE price_gbp BETWEEN 10 AND 20
+        ORDER BY price_gbp;
+
+                                                                                                                                title  price_gbp  rating
+                                                                                                           An Abundance of Katherines      10.00       5
+                                                                                                                 Greek Mythic History      10.23       5
+                                                                                The Fellowship of the Ring (The Lord of the Rings #1)      10.27       2
+NaNo What Now? Finding your editing process, revising your NaNoWriMo book and building a writing career through publishing and beyond      10.41       4
+                                                                                                 Tastes Like Fear (DI Marnie Rome #3)      10.69       1
+                                              Miss Peregrineâs Home for Peculiar Children (Miss Peregrineâs Peculiar Children #1)      10.76       1
+                                                                                    Beauty Restored (Riley Family Legacy Novellas #3)      11.11       2
+                                                                                    City of Fallen Angels (The Mortal Instruments #4)      11.23       4
+                                                                                                                  The Darkest Corners      11.33       5
+                                                                                                                         Remember Me?      11.48       3
+                                                                                                                     Underlying Notes      11.82       2
+                                                                                                       The 5th Wave (The 5th Wave #1)      11.83       2
+                                                                                                           Hide Away (Eve Duncan #20)      11.84       1
+                                                                                                                    The Girl You Lost      12.29       5
+                                                                                                     The Giver (The Giver Quartet #1)      12.30       1
+                                                                                                               New Moon (Twilight #2)      12.86       4
+                                                                                                                           Life of Pi      13.22       4
+                                                                                           The Three Searches, Meaning, and the Story      13.33       3
+                                                                                                                    Playing with Fire      13.71       3
+                                                                              Harry Potter and the Sorcerer's Stone (Harry Potter #1)      13.90       3
+                                                                                               That Darkness (Gardiner and Renner #1)      13.92       1
+                                                                                       Starving Hearts (Triangular Trade Trilogy, #1)      13.99       2
+                                                                                                          A Visit from the Goon Squad      14.08       5
+                                                                                                                           Wild Swans      14.36       2
+                                                                                                       The Epidemic (The Program 0.6)      14.44       5
+                                                                                                    Scarlet (The Lunar Chronicles #2)      14.57       4
+                                                                                                                          Two Summers      14.64       1
+                                                                                                                    Obsidian (Lux #1)      14.86       2
+                                                                                                                       Ayumi's Violin      15.48       2
+                                                                                                                    Kill the Boy Band      15.52       5
+                                                                                            The Girl In The Ice (DCI Erika Foster #1)      15.85       3
+                                                                                                Shiver (The Wolves of Mercy Falls #1)      16.23       5
+                                                                                                Lady Midnight (The Dark Artifices #1)      16.28       5
+                                                                                                                     A Murder in Time      16.64       1
+                                                                                                                     The Flowers Lied      16.68       2
+                                                                                              A Study in Scarlet (Sherlock Holmes #1)      16.73       2
+                                                                        The Power of Habit: Why We Do What We Do in Life and Business      16.88       3
+                                                                                                                         Fool Me Once      16.96       1
+                                                                                                                          Set Me Free      17.46       5
+                                                                                                   The Hobbit (Middle-Earth Universe)      17.80       5
+                                                                David and Goliath: Underdogs, Misfits, and the Art of Battling Giants      17.81       1
+                                              The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull      17.93       3
+                                                                                       Maude (1883-1993):She Grew Up with the country      18.02       2
+                                                                                                           Where'd You Go, Bernadette      18.13       1
+                                                                                                       Amy Meets the Saints and Sages      18.46       3
+                                                                                                                Eclipse (Twilight #3)      18.74       1
+                                                                                                          Taking Shots (Assassins #1)      18.88       2
+                                                                                                       Large Print Heart of the Pride      19.15       2
+                                                                                            The Cuckoo's Calling (Cormoran Strike #1)      19.21       1
+                                                                                                                 In a Dark, Dark Wood      19.63       1
+                                                                                                             Outlander (Outlander #1)      19.67       5
+                                                                                                                      The Zombie Room      19.69       5
+
+================================================================================
+05_in
+================================================================================
+SELECT title, rating, in_stock
+        FROM books
+        WHERE category_id IN (
+            SELECT category_id
+            FROM categories
+            WHERE category_name IN ('Mystery', 'Young Adult')
+        )
+        ORDER BY rating DESC, title
+        LIMIT 15;
+
+                                                                   title  rating  in_stock
+                                  A Time of Torment (Charlie Parker #14)       5         1
+                                              An Abundance of Katherines       5         1
+                                                        Annie on My Mind       5         1
+                                          Frostbite (Vampire Academy #2)       5         1
+                                          Future Shock (Future Shock #1)       5         1
+           Isla and the Happily Ever After (Anna and the French Kiss #3)       5         1
+                                                       Kill the Boy Band       5         1
+                                         Lady Renegades (Rebel Belle #3)       5         1
+              Library of Souls (Miss Peregrineâs Peculiar Children #3)       5         1
+                                  My Life Next Door (My Life Next Door )       5         1
+                                          Scarlett Epstein Hates It Here       5         1
+                                                             Set Me Free       5         1
+The Bachelor Girl's Guide to Murder (Herringford and Watts Mysteries #1)       5         1
+                                                     The Darkest Corners       5         1
+                                                         The Darkest Lie       5         1
+
+================================================================================
+06_join_top_rated_per_category
+================================================================================
+SELECT c.category_name, b.title, b.rating, b.price_gbp, b.in_stock
+        FROM books AS b
+        JOIN categories AS c
+          ON b.category_id = c.category_id
+        WHERE b.rating = (
+            SELECT MAX(b2.rating)
+            FROM books AS b2
+            WHERE b2.category_id = b.category_id
+        )
+        ORDER BY c.category_name, b.title
+        LIMIT 20;
+
+category_name                                                         title  rating  price_gbp  in_stock
+      Default A Piece of Sky, a Grain of Rice: A Memoir in Four Meditations       5      56.76         1
+      Default                                   A Visit from the Goon Squad       5      14.08         1
+      Default                                                      Adultery       5      20.88         1
+      Default                                                        Amatus       5      50.54         1
+      Default                    Beautiful Creatures (Caster Chronicles #1)       5      21.55         1
+      Default                     Blue Lily, Lily Blue (The Raven Cycle #3)       5      34.13         1
+      Default                                   Breaking Dawn (Twilight #4)       5      35.28         1
+      Default                                                   Dark Places       5      23.90         1
+      Default                 Dead Wake: The Last Crossing of the Lusitania       5      39.24         1
+      Default                       Done Rubbed Out (Reightman & Bailey #1)       5      37.72         1
+      Default                                                Eleanor & Park       5      56.51         1
+      Default                                                     Gone Girl       5      37.60         1
+      Default                                          Greek Mythic History       5      10.23         1
+      Default        How to Speak Golf: An Illustrated Guide to Links Lingo       5      58.32         1
+      Default                                      If I Stay (If I Stay #1)       5      38.13         1
+      Default                                                     Jane Eyre       5      38.43         1
+      Default                         Lady Midnight (The Dark Artifices #1)       5      16.28         1
+      Default                                      Outlander (Outlander #1)       5      19.67         1
+      Default                         Shiver (The Wolves of Mercy Falls #1)       5      16.23         1
+      Default                                                    Steve Jobs       5      39.50         1
