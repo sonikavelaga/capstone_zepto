@@ -1,0 +1,134 @@
+PART A - PROFILING, CLEANING AND EDA
+Original shape: (891, 15)
+
+Original df.info():
+<class 'pandas.DataFrame'>
+RangeIndex: 891 entries, 0 to 890
+Data columns (total 15 columns):
+ #   Column       Non-Null Count  Dtype   
+---  ------       --------------  -----   
+ 0   survived     891 non-null    int64   
+ 1   pclass       891 non-null    int64   
+ 2   sex          891 non-null    str     
+ 3   age          714 non-null    float64 
+ 4   sibsp        891 non-null    int64   
+ 5   parch        891 non-null    int64   
+ 6   fare         891 non-null    float64 
+ 7   embarked     889 non-null    str     
+ 8   class        891 non-null    category
+ 9   who          891 non-null    str     
+ 10  adult_male   891 non-null    bool    
+ 11  deck         203 non-null    category
+ 12  embark_town  889 non-null    str     
+ 13  alive        891 non-null    str     
+ 14  alone        891 non-null    bool    
+dtypes: bool(2), category(2), float64(2), int64(4), str(5)
+memory usage: 80.7 KB
+
+Original df.describe():
+          survived      pclass   sex         age       sibsp       parch        fare embarked  class  who adult_male deck  embark_town alive alone
+count   891.000000  891.000000   891  714.000000  891.000000  891.000000  891.000000      889    891  891        891  203          889   891   891
+unique         NaN         NaN     2         NaN         NaN         NaN         NaN        3      3    3          2    7            3     2     2
+top            NaN         NaN  male         NaN         NaN         NaN         NaN        S  Third  man       True    C  Southampton    no  True
+freq           NaN         NaN   577         NaN         NaN         NaN         NaN      644    491  537        537   59          644   549   537
+mean      0.383838    2.308642   NaN   29.699118    0.523008    0.381594   32.204208      NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN
+std       0.486592    0.836071   NaN   14.526497    1.102743    0.806057   49.693429      NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN
+min       0.000000    1.000000   NaN    0.420000    0.000000    0.000000    0.000000      NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN
+25%       0.000000    2.000000   NaN   20.125000    0.000000    0.000000    7.910400      NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN
+50%       0.000000    3.000000   NaN   28.000000    0.000000    0.000000   14.454200      NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN
+75%       1.000000    3.000000   NaN   38.000000    1.000000    0.000000   31.000000      NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN
+max       1.000000    3.000000   NaN   80.000000    8.000000    6.000000  512.329200      NaN    NaN  NaN        NaN  NaN          NaN   NaN   NaN
+
+Missing-value percentages:
+age: 19.87%
+embarked: 0.22%
+deck: 77.22%
+embark_town: 0.22%
+
+Cleaning decisions:
+age: 19.87% missing -> 5%-30% threshold, median imputation.
+embarked: 0.22% missing -> under 5% threshold, affected rows dropped.
+deck: 77.22% missing -> over 30%, encoded as 'Missing' category.
+
+Age IQR: Q1=22.00, Q3=35.00, bounds=[2.50, 54.50], outliers=65
+Fare IQR: Q1=7.90, Q3=31.00, bounds=[-26.76, 65.66], outliers=114
+Fare mean=32.0967, median=14.4542, mode=8.0500; conclusion=right-skewed because mean > median > mode.
+
+Survival by sex:
+sex
+female    74.038462
+male      18.890815
+
+Survival by pclass:
+pclass
+1    62.616822
+2    47.282609
+3    24.236253
+
+Survival by sex and pclass:
+sex     pclass
+female  1         96.739130
+        2         92.105263
+        3         50.000000
+male    1         36.885246
+        2         15.740741
+        3         13.544669
+
+Correlation matrix:
+          survived    pclass       age     sibsp     parch      fare
+survived  1.000000 -0.335549 -0.069822 -0.034040  0.083151  0.255290
+pclass   -0.335549  1.000000 -0.336512  0.081656  0.016824 -0.548193
+age      -0.069822 -0.336512  1.000000 -0.232543 -0.171485  0.093707
+sibsp    -0.034040  0.081656 -0.232543  1.000000  0.414542  0.160887
+parch     0.083151  0.016824 -0.171485  0.414542  1.000000  0.217532
+fare      0.255290 -0.548193  0.093707  0.160887  0.217532  1.000000
+
+Strongest pair 1: pclass vs fare = -0.5482.
+Strongest pair 2: sibsp vs parch = 0.4145.
+adult_male and alone are excluded because they are derived/redundant flags.
+
+Survival Rate by Sex interpretation: Survival differs substantially by sex, with females having a much higher survival rate than males. This indicates that sex was an important factor associated with survival in the Titanic dataset. The result forms the first major part of the survival story.
+Survival Rate by Passenger Class interpretation: Survival varies considerably across passenger classes, with first-class passengers having the highest survival rate and third-class passengers the lowest. This suggests that passenger class was strongly associated with survival. The difference may reflect differences in resources and evacuation opportunities.
+Survival by Sex and Class interpretation: Combining sex and passenger class reveals an important interaction between the two factors. Female passengers generally had higher survival rates than male passengers within the same class, while survival also decreased across lower passenger classes. This shows that considering both variables gives a clearer picture than examining either variable alone.
+Fare Distribution by Survival interpretation: Fare distributions differ between passengers who survived and those who did not. Higher fares are generally associated with passengers in higher passenger classes, which also showed better survival rates. This supports the broader data story that socioeconomic position and passenger class were related to survival.
+Standardization age: mean=0.000000, std=1.000000
+Standardization fare: mean=0.000000, std=1.000000
+
+Class balance (%):
+survived
+0    61.754781
+1    38.245219
+Stratification preserves survived/not-survived proportions in train and test, making evaluation more representative.
+
+Classifier comparison:
+              Model  Accuracy  Precision   Recall       F1      AUC
+Logistic Regression  0.808989   0.783333 0.691176 0.734375 0.860963
+      Decision Tree  0.764045   0.760000 0.558824 0.644068 0.837366
+      Random Forest  0.808989   0.765625 0.720588 0.742424 0.819586
+
+Imbalance comparison:
+               Strategy  Precision   Recall       F1
+               Baseline   0.783333 0.691176 0.734375
+class_weight='balanced'   0.718310 0.750000 0.733813
+    SMOTE training only   0.735294 0.735294 0.735294
+Imbalance conclusion: SMOTE training only has the highest F1 in this comparison. SMOTE is applied only to the training fold.
+
+RF best parameters: {'model__max_depth': 5, 'model__max_features': 'sqrt', 'model__n_estimators': 200}
+RF best CV F1: 0.740831
+RF OOB score: 0.821378
+
+Regression: MAE=21.098604, RMSE=41.702105, R2=0.348163, Adjusted R2=0.309130
+Heteroscedasticity conclusion: suggested by the residual plot; abs(residual)-prediction correlation=0.3368.
+
+Final comparison table:
+                         Model  Accuracy  Precision   Recall       F1      AUC     Model Type       MAE      RMSE       R2  Adjusted R2
+           Logistic Regression  0.808989   0.783333 0.691176 0.734375 0.860963 Classification       NaN       NaN      NaN          NaN
+                 Decision Tree  0.764045   0.760000 0.558824 0.644068 0.837366 Classification       NaN       NaN      NaN          NaN
+                 Random Forest  0.808989   0.765625 0.720588 0.742424 0.819586 Classification       NaN       NaN      NaN          NaN
+Multivariate Linear Regression       NaN        NaN      NaN      NaN      NaN     Regression 21.098604 41.702105 0.348163      0.30913
+
+Final recommendation: Deploy Random Forest. It has the highest classifier F1 (0.7424), with accuracy 0.8090, precision 0.7656, recall 0.7206, and AUC 0.8196. These metrics indicate the strongest overall balance for the classification task. Regression metrics are a separate group and are not directly comparable with classification metrics.
+
+Saved complete pipeline: best_pipeline.joblib
+Reload check: joblib.load succeeded and predictions were produced from raw unprocessed feature rows.
+Reloaded predictions: [0, 0, 0, 0, 0]
